@@ -1,0 +1,5 @@
+# Force LF for .htaccess to ensure consistent behavior across environments
+.htaccess text eol=lf
+
+# Default behavior for all other text files
+* text=auto

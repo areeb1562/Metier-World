@@ -1,0 +1,44 @@
+# Cache-Control Headers for Métier Website Performance
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # Images (1 year)
+  ExpiresByType image/jpg "access 1 year"
+  ExpiresByType image/jpeg "access 1 year"
+  ExpiresByType image/gif "access 1 year"
+  ExpiresByType image/png "access 1 year"
+  ExpiresByType image/webp "access 1 year"
+  ExpiresByType image/svg+xml "access 1 year"
+  ExpiresByType image/x-icon "access 1 year"
+
+  # Video (1 year)
+  ExpiresByType video/mp4 "access 1 year"
+  ExpiresByType video/mpeg "access 1 year"
+
+  # CSS, JavaScript (1 year)
+  ExpiresByType text/css "access 1 year"
+  ExpiresByType text/javascript "access 1 year"
+  ExpiresByType application/javascript "access 1 year"
+
+  # Fonts (1 year)
+  ExpiresByType font/ttf "access 1 year"
+  ExpiresByType font/otf "access 1 year"
+  ExpiresByType font/woff "access 1 year"
+  ExpiresByType font/woff2 "access 1 year"
+  ExpiresByType application/font-woff "access 1 year"
+
+  # HTML (No cache to ensure updates are seen)
+  ExpiresByType text/html "access 0 seconds"
+</IfModule>
+
+# Enable Gzip Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/x-javascript application/xml image/svg+xml
+</IfModule>
+
+# Security Headers (Optional but recommended)
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-XSS-Protection "1; mode=block"
+</IfModule>
